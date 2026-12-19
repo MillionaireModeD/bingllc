@@ -1,6 +1,7 @@
 // BingLLCC public forms only. Wrap each publicOrder, publicConsultation and
 // publicSupport HTML response in localizePublic(await handler(request,env,ctx)).
 const bar = `<style>
+select[name=country]+.bing-field-badge{display:none!important}
 #bingLang{background:#0f172a;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;align-items:center;padding:7px;margin:0 auto;box-sizing:border-box;width:100%}
 #bingLang button{width:auto;min-width:0;min-height:38px;margin:0;border:none;border-radius:8px;background:transparent;color:white;font:600 14px/1.5 system-ui;padding:7px 12px;cursor:pointer}
 #bingLang button:hover{background:#334155}#bingLang button[aria-pressed=true]{background:#1d4ed8}#bingLang button:focus-visible{outline:2px solid white}
@@ -49,7 +50,7 @@ const script = String.raw`(()=>{
  let initial=0;
  try{initial=Math.max(0,langs.indexOf(new URLSearchParams(location.search).get('lang')||localStorage.getItem(key)))}catch{}
  Array.from(nav.children).forEach((b,i)=>b.addEventListener('click',()=>choose(i,true)));
- choose(initial,false);
+ choose(initial,langs.includes(new URLSearchParams(location.search).get("lang")));
  const fx=document.querySelector('[data-order-fx]');
  if(fx)new MutationObserver(()=>render(fx)).observe(fx,{childList:true});
 })();`;
